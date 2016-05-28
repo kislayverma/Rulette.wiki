@@ -1,6 +1,7 @@
 #  Pre-requisites
  1. Java 1.7
  2. MySQL 5.x
+----------------------------
 # Setup
  1. Execute the setup.sql script on your MySQL server. This creates a database called rule_system
     and creates the necessary tables in it.
