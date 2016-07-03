@@ -18,3 +18,8 @@ Rulette does not try to "figure out" your business and its use cases and stays s
 
 ## Rulette can run standalone
 If you do not have a Java application to use Rulette but would still like to partake of the awesomeness, Rulette also ships as a standalone executable jar which exposes all the rule system capabilities as REST APIs!!! You set up Rulette in the usual way, point rulette-rest jar to the configuration and Voila!!! You have your rule system as a service. No container, no management, no hassle.
+
+## What next
+* Get cracking via our [Quick Start guide](https://github.com/kislayverma/Rulette/wiki/Quick-start).
+* Deep dive into the [innards of Rulette](https://github.com/kislayverma/Rulette/wiki/Architecture) here.
+* Browse the [javadoc](https://github.com/kislayverma/Rulette/wiki/Javadoc)
