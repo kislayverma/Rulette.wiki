@@ -27,4 +27,4 @@ Rulette is instantiated by pointing it to a properties file containing the DB cr
 RuleSystem rs = new RuleSystem("dummy-rule-system-name", "dbproperties file path")
 `
 
-That's  it! Rulette is all set up and ready to use. Now you play around by calling the different APIs listed on the API page.
+That's  it! Rulette is all set up and ready to use. Now you play around by calling the different APIs listed on the [API page](https://github.com/kislayverma/Rulette/wiki/APIs).
