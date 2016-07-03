@@ -1,7 +1,7 @@
 ## What is Rulette
 Rulette is a lightweight, domain-agnostic rule modelling, storage, and evaluation engine.    
 
-## Rulette is a Rule Engine
+## Rulette is a rule engine
 A rule engine allows the user to store rules, load rules and to evaluate them against a given input arrive at a deterministic output. Rulette does exactly this. It allow you to create a bunch of rules with minimal boilerplate configuration.
 
 ## Rulette is a multi-tenant rule engine
