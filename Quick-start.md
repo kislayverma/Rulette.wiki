@@ -19,7 +19,7 @@ If you use maven, you can add the following dependency.
     <scope>compile</scope>    
 </dependency>
 `
-# Let Rulette connect to you DB configuration
+## Let Rulette connect to you DB configuration
 Rulette is instantiated by pointing it to a properties file containing the DB credentials to use to connect to the database so that it can read the rule system configuration and the rules. If a file is not provided, it looks for a file name "rulette-datasource.properties" on the classpath.
 
 
