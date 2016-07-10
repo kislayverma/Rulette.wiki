@@ -15,7 +15,7 @@ If you use maven, you can add the following dependency.
 <dependency>    
     <groupId>com.github.kislayverma.rulette</groupId>    
     <artifactId>rulette-core</artifactId>      
-    <version>1.2.3</version>     
+    <version>1.2.5</version>     
     <scope>compile</scope>    
 </dependency>
 `
