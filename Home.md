@@ -4,7 +4,7 @@ Rulette is a lightweight, domain-agnostic rule modelling, storage, and evaluatio
 ## Rulette is a rule engine
 A rule engine allows the user to store rules, load rules and to evaluate them against a given input arrive at a deterministic output. Rulette does exactly this. It allow you to create a bunch of rules with minimal boilerplate configuration.
 
-## Rulette is a multi-tenant rule engine
+## Rulette is multi-tenant
 Rulette allow users to define multiple rule engines in the same "deployment", so to speak. You just configure multiple rule system each with its own sets of rules with as little as a few lines of SQL.
 
 ## Rulette does things out-of-the-box
