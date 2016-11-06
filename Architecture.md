@@ -65,16 +65,19 @@ If you are using custom inputs, you can also provide a RuleInputConfigurator.
 
      RuleSystem rs = new RuleSystem(String ruleSystemName, IDataProvider impl, RuleInputConfigurator config);    
 
-On instantiation, the engine loads all the rules from the data provider and build an in-memory Trie based on rule input priorities. Rule inputs decrease in priority as you down the Trie.
+On instantiation, RuleSystem loads all the rules from the data provider and creates an instance of `TrieBasedEvaluationEngine`. This implementation of the `IEvaluationEngine` interface is the default engine used by Rulette. It takes all the rules and build an in-memory Trie based on rule input priorities. Rule inputs decrease in priority as you down the Trie.
 
 When a rule evaluation is requested, a two-pass process occurs.
-1. The engine traverses the trie to find all the applicable rules (including the "Any" rules). The output of this pass comprises the behaviour of getAllApplicableRules API.
-2. The rules are sorted based on best-fit, and the first such rule is returned. This is the exact rule that applies to the give input.
+1. The engine traverses the trie to find all the applicable rules (including the "Any" rules). The output of this pass comprises the behaviour of getAllApplicableRules API. If the output of this pass is non-empty, a rule is guaranteed to be returned for the given input.
+2. The rules are sorted based on best-fit, and the first rule after sorting is returned. This is the exact rule that applies to the give input.
 
 ### Performance
-Since all rule evaluations are in-memory, Rulette has lightning fast responses and great DB level scalability. I have tested the performance with up to 75K rules of 8 inputs each being held in memory and the setup worked just fine without GC hiccups etc.
+Since all rule evaluations are in-memory, Rulette has lightning fast responses and great data store level scalability. I have tested the performance with up to 75K rules of 8 inputs each being held in memory and the setup worked just fine without GC hiccups etc.
 
 That said, if you have millions of rules, you would want to keep a close eye on your memory metrics as you use Rulette.
+
+### Extending rulette-engine
+As mentioned above, the default engine being used by Rulette is itself an implementation of the IEvaluationEngine interfaces exposed by rulette-core. This means that the brave of heart can easily create their own implementation of this interface. Although it is not possible to plug-in an engine now, feel free to ping me with you idea of an alternate implementaion and I'd be happy to discuss how to go about incorporating it into Rulette.
 
 ## Data Providers
 All data providers must implement the following methods.    
