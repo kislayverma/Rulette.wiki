@@ -3,7 +3,7 @@ The domain for Rulette, as for any rule system, comprises of inputs, rules, and 
 * A rule maps a tuple of inputs onto an output. Many tuples can map to a single output.
 * Inputs can have data types.
 * Inputs have priorities.
-* We should be able to define a rule for "Any" value of an input.
+* We should be able to define a rule for "Any" (aka "Others", "Default") value of an input.
 * Outputs can be anything, so long as the rule system can define and identify them.
 
 e.g.   
@@ -15,16 +15,16 @@ e.g.
 A rule system is responsible for defining inputs and outputs, storing rules, and evaluating a given set on input values against rules to find the best matching rule.
 
 ## Rule System
-Rule system is the topmost entity in Rulette. It is identified by a unique name and id in a table called "rule_system". You can define the name of the rule unique column and the output column of the rule table
+Rule system is the highest abstraction in Rulette, and the one with which clients interact. It provides the business functionality of the rule-system.
 
 ## Rule
-Rules pertaining to each rule system are stored in different tables which must be defined the "rule_system" table. The names of the columns of the rule table must be "exactly" the same as the name of the defined rule inputs. 
+A mapping of rule-input tuple onto an output is a Rule. A client must provide Rulette with rules in a specified way so that it can process them.
 
 ## Rule Input
-Each rule system takes multiple inputs, each with a specified priority. Inputs are stored in the "rule_input" table and mapped to their respective rule system via its id. There are two types of rule inputs
+Each parameter needed to determine the output in the rule system is a Rule Input. Rulette allows for two types of rule inputs.
 
-* VALUE : You can map each individual possible value of an input to an output by defining that many rules. These inputs are defined as "VALUE" type. e.g. [Input name = "Obama" => Output "President"] 
-* RANGE : Map ranges of input values onto an output. These inputs are marked as "RANGE" and Rulette the prescribed (customizable) way of determining if an input falls in the defined range and hence fits a certain rule. [Input price = "0-500" => Output "No tax"]
+* VALUE : This type captures individual value of the parameter domain . e.g. If an input to your rule system is "Presidents", then you can define rules for each specific president [Input president = "Obama" => Output "Wall Street Bailout"] 
+* RANGE : If the values of a parameter can be defined in ranges (e.g. prices, time), you can use RANGE inputs to map ranges of input values onto an output. Rulette has a prescribed (customizable) way of determining if an input falls in the defined range and hence fits a certain rule. [Input price = "0-500" => Output "No tax"]
 
 # Components
 ![](http://solomonsays.in/web/imgs/rulette-components.png)
