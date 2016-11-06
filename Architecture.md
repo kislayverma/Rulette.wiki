@@ -47,7 +47,8 @@ While the IDataProvider is a very liberal interface, the default provider implem
 This module contains some sample implementations of Rulette usage in different scenarios to serve as reference.
 
 # Data Providers
-All data providers must implement the following methods
+All data providers must implement the following methods.    
+
     RuleSystemMetaData getRuleSystemMetaData(String ruleSystemName);
     List<Rule> getAllRules(String ruleSystemName);
     Rule saveRule(String ruleSystemName, Rule rule);
