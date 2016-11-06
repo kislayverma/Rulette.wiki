@@ -55,6 +55,10 @@ All data providers must implement the following methods.
     boolean deleteRule(String ruleSystemName, Rule rule);
     Rule updateRule(String ruleSystemName, Rule rule);
 
+The details of implementation are left to each provider. However, to maintain consistency in implementation, the default provider implementations in Rulette follow a particular logical approach explained here.    
+
+YOU ARE NOT REQUIRED TO FOLLOW THE SAME APPROACH/STRUCTURE SO LONG AS YOU ADHERE TO THE IDataProvider CONTRACT.
+
 ## Data Model
 ![](http://solomonsays.in/web/imgs/rulette-modelling.png)
 ## Rule System
