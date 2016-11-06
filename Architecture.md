@@ -48,13 +48,26 @@ This module contains some sample implementations of Rulette usage in different s
 
 # Low Level Design
 ## Core
-The core can be roughly divided into 4 parts. Each of which defines a fundamental contract and functionality of Rulette.
+rulette-core can be roughly divided into 4 parts. Each of which defines a fundamental contract and functionality of Rulette.
 
 ### Metadata
 Metadata classes make up the definition of rule system and rule input. They are roughly equivalent to the rule_system and rule_input tables described under the data provider part later in this document.
+
 ### Rule
+This is the unit of data exchange between client and rule-system. A client performs lookup/crud operations on rules via the rule-system. `Rule` class hides the details of rule inputs from the clients. 
+
 ### Rule input type
+These classes model the behaviour of the VALUE and RANGE rule inputs. 
+
 ### Rule input value
+Rulette supports defining specific data-types when defining range inputs of either type. Three data types are supported out-of-the-box. This means that you can defines your rule inputs in either of these types and Rulette will interpret them (in terms of range and equality operations) implicitly.
+
+1. String
+2. Number 
+3. Date - The default supported date format being YYYYMMDD.
+
+#### Extending rule input value
+In case your rule inputs are more evolved than the primitives supported out of the box (e.g. if you want to use business objects as your inputs and define custom equality and range operations defined on them), Rulette allows you to define your own data types by implementing the `IInputValueBuilder<T>` interface and passing it to the rule system at the time of initialization via the RuleSystemConfigurator.
 
 ## Engine
 Rulette is instantiated by creating a RuleSystem object.   
@@ -70,6 +83,11 @@ On instantiation, RuleSystem loads all the rules from the data provider and crea
 Assuming 3 rule inputs (the 2 highest priority inputs of type VALUE, the third of type RANGE), the trie would look like this.
 
 ![](http://solomonsays.in/web/imgs/rulette-trie-structure.png)
+
+There are 2 types of trie nodes:
+
+1. Value Node : These encapsulate rule inputs of VALUE type. Locating an input value in them is a O(1) operation.
+2. Range Node : These encapsulate rule inputs of RANGE type. Locating an input value in them is an O(n) operation ('n' being the total distinct ranges defined in the rules).
 
 When a rule evaluation is requested, a two-pass process occurs.
 
