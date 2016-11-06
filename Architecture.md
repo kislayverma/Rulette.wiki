@@ -1,4 +1,4 @@
-## Domain
+# Domain
 The domain for Rulette, as for any rule system, comprises of inputs, rules, and outputs.
 * A rule maps a tuple of inputs onto an output. Many tuples can map to a single output.
 * Inputs can have data types.
@@ -14,20 +14,52 @@ e.g.
 
 A rule system is responsible for defining inputs and outputs, storing rules, and evaluating a given set on input values against rules to find the best matching rule.
 
-### Rule System
+## Rule System
 Rule system is the topmost entity in Rulette. It is identified by a unique name and id in a table called "rule_system". You can define the name of the rule unique column and the output column of the rule table
 
-### Rule
+## Rule
 Rules pertaining to each rule system are stored in different tables which must be defined the "rule_system" table. The names of the columns of the rule table must be "exactly" the same as the name of the defined rule inputs. 
 
-### Rule Input
+## Rule Input
 Each rule system takes multiple inputs, each with a specified priority. Inputs are stored in the "rule_input" table and mapped to their respective rule system via its id. There are two types of rule inputs
 
 * VALUE : You can map each individual possible value of an input to an output by defining that many rules. These inputs are defined as "VALUE" type. e.g. [Input name = "Obama" => Output "President"] 
 * RANGE : Map ranges of input values onto an output. These inputs are marked as "RANGE" and Rulette the prescribed (customizable) way of determining if an input falls in the defined range and hence fits a certain rule. [Input price = "0-500" => Output "No tax"]
 
+# Components
+![](http://solomonsays.in/web/imgs/rulette-components.png)
+
+## rulette-core
+This module is the core of rulette providing all of its domain constructs and default behaviours. It defines rules and the different types of rule inputs, the different data types. 
+
+## rulette-engine
+While rulette-core defines the expected behaviour of the elements of the domain, rulette-engine provides the actual implementation conforming to this specification. Separating this from rulette-core allows us to modify the evaluation strategy without touching the core aspects of the system. The current engine implementation uses a Trie to manage rules.
+
+## Data Providers
+rulette-core defines an IDataProvider interfaces which rulette-engine uses to perform the CRUD operations on the actual rule store. Data Provider modules are the implementation of this interface and allow clients to plug in their own data sources to Rulette. This keeps the core and the engine agnostic of the storage mechanism and allows us to provide support for various data stores easily (MySql, PostgreSQL, SQLite...). A client can even use a custom data provider (e.g. based on REST APIs) and Rulette would work seamlessly off it.
+
+While the IDataProvider is a very liberal interface, the default provider implementations included with Rulette have a somewhat opinionated way of defining rule systems and rules. This keeps the implementation kind of consistent across data stores. More on this in the low level design of providers.
+
+ * rulette-mysql-provider : This is the default MySql based implementation of IDataProvider.
+ * rulette-postres-provider : This is the default PostgreSQL based implementation of IDataProvider.
+
+## rulette-examples
+This module contains some sample implementations of Rulette usage in different scenarios to serve as reference.
+
+# Data Providers
 ## Data Model
 ![](http://solomonsays.in/web/imgs/rulette-modelling.png)
+## Rule System
+Rule system is the topmost entity in Rulette. It is identified by a unique name and id in a table called "rule_system". You can define the name of the rule unique column and the output column of the rule table
+
+## Rule
+Rules pertaining to each rule system are stored in different tables which must be defined the "rule_system" table. The names of the columns of the rule table must be "exactly" the same as the name of the defined rule inputs. 
+
+## Rule Input
+Each rule system takes multiple inputs, each with a specified priority. Inputs are stored in the "rule_input" table and mapped to their respective rule system via its id. There are two types of rule inputs
+
+* VALUE : You can map each individual possible value of an input to an output by defining that many rules. These inputs are defined as "VALUE" type. e.g. [Input name = "Obama" => Output "President"] 
+* RANGE : Map ranges of input values onto an output. These inputs are marked as "RANGE" and Rulette the prescribed (customizable) way of determining if an input falls in the defined range and hence fits a certain rule. [Input price = "0-500" => Output "No tax"]
 
 ## Rule Evaluation
 On instantiation, Rulette loads all the rules in memory and then executes all evaluation without touching the database. This makes for lightning fast responses and great DB level scalability. We have tested the performance with up to 75K rules of 8 inputs each being held in memory and the setup worked just fine without GC hiccups etc.
