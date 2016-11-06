@@ -21,6 +21,8 @@ If you do not have a Java application to use Rulette but would still like to par
 
 ## What next
 * Get cracking via our [Quick Start guide](https://github.com/kislayverma/Rulette/wiki/Quick-start).
+* Go through a [case study](https://github.com/kislayverma/Rulette/wiki/Case-Study-:-Modelling-Value-Added-Tax) where we use Rulette to model the rules of a taxation system.
 * See some example under the [rulette-examples](https://github.com/kislayverma/Rulette/tree/master/rulette-examples/src/main/java/com/github/kislayverma/rulette/example) module.   
-* Deep dive into the [innards of Rulette](https://github.com/kislayverma/Rulette/wiki/Architecture) here.   
+* Deep dive into the [innards of Rulette](https://github.com/kislayverma/Rulette/wiki/Architecture).   
+* Understand how Rulette evaluates various inputs against a given rule-set [here](https://github.com/kislayverma/Rulette/wiki/Understanding-Rule-Evaluation).   
 * Browse the [javadoc](https://github.com/kislayverma/Rulette/wiki/Javadoc)
