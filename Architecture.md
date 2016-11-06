@@ -7,7 +7,7 @@ The domain for Rulette, as for any rule system, comprises of inputs, rules, and 
 * Outputs can be anything, so long as the rule system can define and identify them.
 
 e.g.   
-[Input 1 = 5, Input 2 = "X", Input 3 = "2016-01-01"] => Rule output "Alpha"
+[Input 1 = 5, Input 2 = "X", Input 3 = "2016-01-01"] => Rule output "Alpha"    
 [Input 1 = 5, Input 2 = "", Input 3 = "2017-01-01"] => Rule output 7
 
 ![](http://solomonsays.in/web/imgs/rulette-domain.png)    
