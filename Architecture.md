@@ -67,7 +67,12 @@ If you are using custom inputs, you can also provide a RuleInputConfigurator.
 
 On instantiation, RuleSystem loads all the rules from the data provider and creates an instance of `TrieBasedEvaluationEngine`. This implementation of the `IEvaluationEngine` interface is the default engine used by Rulette. It takes all the rules and build an in-memory Trie based on rule input priorities. Rule inputs decrease in priority as you down the Trie.
 
+Assuming 3 rule inputs (the 2 highest priority inputs of type VALUE, the third of type RANGE), the trie would look like this.
+
+![](http://solomonsays.in/web/imgs/rulette-trie-structure.png)
+
 When a rule evaluation is requested, a two-pass process occurs.
+
 1. The engine traverses the trie to find all the applicable rules (including the "Any" rules). The output of this pass comprises the behaviour of getAllApplicableRules API. If the output of this pass is non-empty, a rule is guaranteed to be returned for the given input.
 2. The rules are sorted based on best-fit, and the first rule after sorting is returned. This is the exact rule that applies to the give input.
 
