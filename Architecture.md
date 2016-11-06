@@ -14,17 +14,30 @@ e.g.
 
 A rule system is responsible for defining inputs and outputs, storing rules, and evaluating a given set on input values against rules to find the best matching rule.
 
-## Rule System
+## Rulette's modelling of the domain
+### Rule System
 Rule system is the highest abstraction in Rulette, and the one with which clients interact. It provides the business functionality of the rule-system.
 
-## Rule
+### Rule
 A mapping of rule-input tuple onto an output is a Rule. A client must provide Rulette with rules in a specified way so that it can process them.
 
-## Rule Input
-Each parameter needed to determine the output in the rule system is a Rule Input. Rulette allows for two types of rule inputs.
+### Rule Input
+Each parameter needed to determine the output in the rule system is a Rule Input. Rulette defines two types of rule inputs.
 
 * VALUE : This type captures individual value of the parameter domain . e.g. If an input to your rule system is "Presidents", then you can define rules for each specific president [Input president = "Obama" => Output "Wall Street Bailout"] 
 * RANGE : If the values of a parameter can be defined in ranges (e.g. prices, time), you can use RANGE inputs to map ranges of input values onto an output. Rulette has a prescribed (customizable) way of determining if an input falls in the defined range and hence fits a certain rule. [Input price = "0-500" => Output "No tax"]
+
+Additionally, every rule input has a data type so that Rulette can abide by the semantics of the type of data it is handling. Data type can be string, number, date, or custom.
+
+#### Modelling "Any"/"Others"/"DEFAULT"
+Most rule system application require that we be able to define rules based on default values of rule input or for "Any" input. Rulette handles this by considering NULL as "Any", i.e. if a rule input in a rule is null, Rulette will consider it the default and a match for anything passed as input during evaluation.
+
+#### Handling conflicts in rule inputs
+
+Rulette does not allow defining conflicting rules in a rule system. Two rules are considered conflicting when all of their rule inputs are conflicting. Rule inputs can conflict as follows:
+
+1. Value input : Conflict if their value is the same.
+2. Range input : Conflict if their ranges are exactly the same or partially overlapping. A rage fully contained inside another range is not considered conflicting.
 
 # Components
 ![](http://solomonsays.in/web/imgs/rulette-components.png)
