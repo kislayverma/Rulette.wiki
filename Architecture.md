@@ -32,6 +32,15 @@ Additionally, every rule input has a data type so that Rulette can abide by the 
 #### Modelling "Any"/"Others"/"DEFAULT"
 Most rule system application require that we be able to define rules based on default values of rule input or for "Any" input. Rulette handles this by considering NULL as "Any", i.e. if a rule input in a rule is null, Rulette will consider it the default and a match for anything passed as input during evaluation.
 
+#### Matching rule inputs during evaluation
+Rulette always returns the best fitting of all defined rules for the given input. 
+
+1. A specific rule (non-"Any" rule) will never be returned if an "Any" value (NULL) is passed in the input.
+2. An "Any" rule may be returned if a specific value is passed in the input but only if a rule with that specific value is not defined.
+3. If passed value for range input fits multiple ranges, the narrower range is considered a better fit.
+
+For a walkthough for some sample cases of rule evaluation, refer [this page](https://github.com/kislayverma/Rulette/wiki/Understanding-Rule-Evaluation)
+
 #### Handling conflicts in rule inputs
 
 Rulette does not allow defining conflicting rules in a rule system. Two rules are considered conflicting when all of their rule inputs are conflicting. Rule inputs can conflict as follows:
