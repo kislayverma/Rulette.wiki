@@ -48,18 +48,29 @@ This module contains some sample implementations of Rulette usage in different s
 
 # Low Level Design
 ## Core
+The core can be roughly divided into 4 parts. Each of which defines a fundamental contract and functionality of Rulette.
+
+### Metadata
+Metadata classes make up the definition of rule system and rule input. They are roughly equivalent to the rule_system and rule_input tables described under the data provider part later in this document.
+### Rule
+### Rule input type
+### Rule input value
 
 ## Engine
-
 Rulette is instantiated by creating a RuleSystem object.    
      RuleSystem rs = new RuleSystem(String ruleSystemName, IDataProvider impl);    
+
 If you are using custom inputs, you can also provide a RuleInputConfigurator.    
      RuleSystem rs = new RuleSystem(String ruleSystemName, IDataProvider impl, RuleInputConfigurator config);    
 
-On instantiation, Rulette loads all the rules from the data provider and build an in-memory Trie based on rule input priorities. Rule inputs decrease in priority as you down the Trie.
+On instantiation, the engine loads all the rules from the data provider and build an in-memory Trie based on rule input priorities. Rule inputs decrease in priority as you down the Trie.
+
+When a rule evaluation is requested, a two-pass process occurs.
+1. The engine traverses the trie to find all the applicable rules (including the "Any" rules). The output of this pass comprises the behaviour of getAllApplicableRules API.
+2. The rules are sorted based on best-fit, and the first such rule is returned. This is the exact rule that applies to the give input.
 
 ### Performance
-Rulette loads all the rules from the provider at once and then executes all evaluation without touching the data store (except for insert/update). This makes for lightning fast responses and great DB level scalability. We have tested the performance with up to 75K rules of 8 inputs each being held in memory and the setup worked just fine without GC hiccups etc.
+Since all rule evaluations are in-memory, Rulette has lightning fast responses and great DB level scalability. I have tested the performance with up to 75K rules of 8 inputs each being held in memory and the setup worked just fine without GC hiccups etc.
 
 That said, if you have millions of rules, you would want to keep a close eye on your memory metrics as you use Rulette.
 
