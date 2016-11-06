@@ -1,5 +1,5 @@
 ## Use case
-Let us take the case of defining and using the taxation rule system included in the rulette-examples package and examined in the case study. This is just some random data to see how the output would change for different inputs.
+Let us take the case of defining and using the taxation rule system included in the rulette-examples package and examined in the [case study](https://github.com/kislayverma/Rulette/wiki/Case-Study-:-Modelling-Value-Added-Tax). This is just some random data to see how the output would change for different inputs.
 
 ![](http://solomonsays.in/web/imgs/rulette-understanding-rule-eval-sample.png)    
 
