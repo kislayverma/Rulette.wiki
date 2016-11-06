@@ -52,9 +52,9 @@ This module contains some sample implementations of Rulette usage in different s
 ## Engine
 
 Rulette is instantiated by creating a RuleSystem object.    
-     RuleSystem rs = new RuleSystem(rule system name, data provider implementation);    
+     RuleSystem rs = new RuleSystem(String ruleSystemName, IDataProvider impl);    
 If you are using custom inputs, you can also provide a RuleInputConfigurator.    
-     RuleSystem rs = new RuleSystem(rule system name, data provider implementation, RuleInputConfigurator);    
+     RuleSystem rs = new RuleSystem(String ruleSystemName, IDataProvider impl, RuleInputConfigurator config);    
 
 On instantiation, Rulette loads all the rules from the data provider and build an in-memory Trie based on rule input priorities. Rule inputs decrease in priority as you down the Trie.
 
