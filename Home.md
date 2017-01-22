@@ -17,7 +17,7 @@ Rulette is targeted at practical usages of rule system and doesn't try to cover 
 Rulette does not try to "figure out" your business and its use cases and stays strictly neutral in terms of inputs and outputs. It is left to the user to decide how to interpret the result of the rule engine. This allows for great flexibility in its application. On the client side, it means clean code which is necessarily decoupled from rules, because Rulette won't let it get coupled.
 
 ## Rulette can run standalone
-If you do not have a Java application to use Rulette but would still like to partake of the awesomeness, Rulette also ships as a standalone executable jar which exposes all the rule system capabilities as REST APIs!!! You set up Rulette in the usual way, point rulette-rest jar to the configuration and Voila!!! You have your rule system as a service. No container, no management, no hassle.
+If you do not have a Java application but would still like to partake of the awesomeness, Rulette also ships as a standalone server which exposes all its capabilities as REST APIs!!! You set up a rule data store in the usual way, point the server to the data store and Voila!!! You have your rule system as a service. No container, no management, no hassle. Check out [rulette-server](https://github.com/kislayverma/rulette-server) for more detail.
 
 ## What next
 * Get cracking via our [Quick Start guide](https://github.com/kislayverma/Rulette/wiki/Quick-start).
