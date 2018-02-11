@@ -26,8 +26,3 @@ If you do not have a Java application but would still like to partake of the awe
 * Deep dive into the [innards of Rulette](https://github.com/kislayverma/Rulette/wiki/Architecture).   
 * Understand how Rulette evaluates various inputs against a given rule-set [here](https://github.com/kislayverma/Rulette/wiki/Understanding-Rule-Evaluation).   
 * Browse the [javadoc](https://github.com/kislayverma/Rulette/wiki/Javadoc)
-
-<script 
-type='text/javascript' 
-src='https://www.openhub.net/p/Rulette/widgets/project_factoids?format=js'>
-</script>
