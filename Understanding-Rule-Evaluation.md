@@ -1,7 +1,7 @@
 ## Use case
 Let us take the case of defining and using the taxation rule system included in the rulette-examples package and examined in the [case study](https://github.com/kislayverma/Rulette/wiki/Case-Study-:-Modelling-Value-Added-Tax). This is just some random data to see how the output would change for different inputs.
 
-![](http://solomonsays.in/web/imgs/rulette-understanding-rule-eval-sample.png)    
+![](https://static.wixstatic.com/media/346caa_fd388606545b473bb18911a675faa1b1~mv2.png/v1/fill/w_974,h_241,al_c,lg_1,q_90/346caa_fd388606545b473bb18911a675faa1b1~mv2.webp)    
 
 Also, consider that rule input priorities are:
 
